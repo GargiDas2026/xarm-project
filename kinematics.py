@@ -1,11 +1,11 @@
 import math
-from calibration import ZERO
+from calibration import ZERO, SIGN
 
 D1, L2, L3, L4 = 89, 102, 97, 178   # mm
 DEG_PER_STEP = 240 / 1000
 
 def to_angle(sid, pos):
-    return math.radians((pos - ZERO[sid]) * DEG_PER_STEP)
+    return math.radians(SIGN[sid] * (pos - ZERO[sid]) * DEG_PER_STEP)
 
 def forward(pos):
     """pos: dict {servo_id: position}. Returns gripper tip (x, y, z) in mm."""
